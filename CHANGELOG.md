@@ -1,3 +1,9 @@
+## 1.0.0
+
+This is Exercism's first release of the package, published as
+`@exercism/codemirror-lang-odin`. It adds completion of the names in scope,
+package members after a package name, struct fields, enum members, and snippets.
+
 ## 0.1.2 (2026-08-06)
 
 The repository link, which npm renders as a link and a browser cannot follow

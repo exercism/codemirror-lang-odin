@@ -1,58 +1,21 @@
 # @exercism/codemirror-lang-odin
 
-This is Exercism's fork of
-[@codincod/codemirror-lang-odin](https://codeberg.org/reeven/codemirror-lang-odin),
-written by CodinCod. Exercism uses it in the Odin editor on
-[exercism.org](https://exercism.org). Our changes are on the `main` branch.
+This package implements Odin language support for the
+[CodeMirror](https://codemirror.net/) code editor, using a
+[Lezer](https://lezer.codemirror.net/) grammar written for this package.
+Exercism uses it in the Odin editor on [exercism.org](https://exercism.org).
 
-The fork changes the completion. The grammar is upstream's.
+CodeMirror has never shipped Odin, and there is no stream mode from CodeMirror 5
+to fall back on either, so an Odin file in a CodeMirror 6 editor has until now
+been plain text. No Lezer grammar for Odin existed anywhere before this one.
 
-- Completion offers the names declared in the file that are in scope at the
-  cursor. That covers procedures, types, constants, variables, parameters,
-  named results, type parameters such as `$T`, the names bound by `for ... in`,
-  `switch ... in` and the heads of `if` and `for`, and imported packages. A
-  local variable is offered only after its declaration.
-- After a package name such as `fmt.`, `strings.`, `slice.` or `math.`, it
-  offers that package's procedures (with their parameters), types and
-  constants. It has lists for the common `core:` packages and `base:intrinsics`,
-  and follows import aliases.
-- After a variable of a struct type declared in the file, it offers the
-  struct's fields. After an enum's name, or a bare `.`, it offers the members
-  of the enums in the file.
-- It offers snippets for `package`, `import`, `main`, procedures, structs,
-  enums, unions, distinct types, `if`, `when`, the `for` loops, both kinds of
-  `switch`, `defer` and test procedures.
-- It offers the builtin procedures, including those provided by `base:runtime`,
-  such as `append` and `delete_key`, directives after `#`, attributes inside
-  `@()`, and package paths inside an import's string. It offers nothing in
-  other strings and in comments.
-
-`src/packages.ts` holds the package lists. To regenerate it, run
-`npm run packages -- <path to the Odin compiler's source>`. The command reads
-the packages in that source tree and keeps only names, kinds and signatures,
-without documentation.
+This code is released under an [MIT license](LICENSE).
 
 ## Install
 
 ```
 npm install @exercism/codemirror-lang-odin
 ```
-
-The rest of this README is upstream's.
-
-This package implements Odin language support for the
-[CodeMirror](https://codemirror.net/) code editor, using a
-[Lezer](https://lezer.codemirror.net/) grammar written for this package.
-
-CodeMirror has never shipped Odin, and there is no stream mode from CodeMirror 5
-to fall back on either, so an Odin file in a CodeMirror 6 editor has until now
-been plain text. No Lezer grammar for Odin existed anywhere before this one.
-
-Written in part for [CodinCod](https://codincod.com/), a competitive coding
-platform, where it colours the editor people solve puzzles in.
-
-This code is released under an
-[MIT license](https://codeberg.org/reeven/codemirror-lang-odin/src/branch/master/LICENSE).
 
 ## Usage
 
@@ -78,6 +41,33 @@ main :: proc() {
   extensions: [basicSetup, odin()]
 })
 ```
+
+## Completion
+
+- Completion offers the names declared in the file that are in scope at the
+  cursor. That covers procedures, types, constants, variables, parameters,
+  named results, type parameters such as `$T`, the names bound by `for ... in`,
+  `switch ... in` and the heads of `if` and `for`, and imported packages. A
+  local variable is offered only after its declaration.
+- After a package name such as `fmt.`, `strings.`, `slice.` or `math.`, it
+  offers that package's procedures (with their parameters), types and
+  constants. It has lists for the common `core:` packages and `base:intrinsics`,
+  and follows import aliases.
+- After a variable of a struct type declared in the file, it offers the
+  struct's fields. After an enum's name, or a bare `.`, it offers the members
+  of the enums in the file.
+- It offers snippets for `package`, `import`, `main`, procedures, structs,
+  enums, unions, distinct types, `if`, `when`, the `for` loops, both kinds of
+  `switch`, `defer` and test procedures.
+- It offers the builtin procedures, including those provided by `base:runtime`,
+  such as `append` and `delete_key`, directives after `#`, attributes inside
+  `@()`, and package paths inside an import's string. It offers nothing in
+  other strings and in comments.
+
+`src/packages.ts` holds the package lists. To regenerate `src/packages.ts`, run
+`npm run packages -- <path to the Odin compiler's source>`. The command reads
+the packages in that source tree and keeps only names, kinds and signatures,
+without documentation.
 
 ## Coverage
 
@@ -173,3 +163,8 @@ npm install   # installs the dependencies and builds the package into dist/
 npm run build # regenerates the parser, then rebuilds the package
 npm test      # builds the package, then runs the tests
 ```
+
+## Contributing
+
+Please read about how to [contribute to Exercism](https://exercism.org/docs/building).
+Be sure to read the Exercism [Code of Conduct](https://exercism.org/docs/using/legal/code-of-conduct).

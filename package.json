@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-odin",
-  "version": "0.2.0-exercism.1",
+  "version": "1.0.0",
   "description": "Odin language support for the CodeMirror code editor",
   "keywords": [
     "editor",
@@ -21,17 +21,14 @@
   "sideEffects": false,
   "files": [
     "dist",
-    "src"
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "rm -rf dist && lezer-generator src/odin.grammar -o src/parser.js && cm-buildhelper src/odin.ts",
     "build-debug": "lezer-generator src/odin.grammar --names -o src/parser.js && cm-buildhelper src/odin.ts",
     "prepare": "npm run build",
     "packages": "node scripts/packages.mjs",
-    "test": "npm run build && node --test \"test/*.test.ts\"",
-    "measure": "npm run build && node ../lezer-survey/src/cli.ts measure --group parent",
-    "fuzz": "npm run build && node ../lezer-survey/src/cli.ts fuzz",
-    "gaps": "npm run build && node ../lezer-survey/src/cli.ts gaps --group parent"
+    "test": "npm run build && node --test \"test/*.test.ts\""
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.0.0",
@@ -50,6 +47,9 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/exercism/codemirror-lang-odin"
+  },
+  "bugs": {
+    "url": "https://github.com/exercism/codemirror-lang-odin/issues"
   },
   "publishConfig": {
     "access": "public"

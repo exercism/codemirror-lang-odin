@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-odin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Odin language support for the CodeMirror code editor",
   "keywords": [
     "editor",
@@ -46,7 +46,7 @@
   "homepage": "https://github.com/exercism/codemirror-lang-odin",
   "repository": {
     "type": "git",
-    "url": "https://github.com/exercism/codemirror-lang-odin"
+    "url": "git+https://github.com/exercism/codemirror-lang-odin.git"
   },
   "bugs": {
     "url": "https://github.com/exercism/codemirror-lang-odin/issues"

@@ -32,6 +32,12 @@ The fork changes the completion. The grammar is upstream's.
 the packages in that source tree and keeps only names, kinds and signatures,
 without documentation.
 
+## Install
+
+```
+npm install @exercism/codemirror-lang-odin
+```
+
 The rest of this README is upstream's.
 
 This package implements Odin language support for the
@@ -90,8 +96,8 @@ which describes the compiler's built-in procedures in a notation Odin's own
 parser rejects as well (`-> (A, B, C, ...)`), and which the compiler never reads
 as ordinary Odin.
 
-The corpus does not ship with this package. It is BSD-3 and belongs to the Odin
-project, so `npm run corpus` takes the path to your own copy of it.
+The corpus does not ship with this package, because it is BSD-3 and belongs to
+the Odin project.
 
 ## What a tokenizer has to settle
 
@@ -159,3 +165,11 @@ what the compiler will reject and right about what it will accept.
 legal and appears nowhere in the standard library. Letting an unbraced statement
 end where a procedure literal may stand is what the parser generator runs out of
 memory over, so the one form the grammar refuses is the one nobody writes.
+
+## Building and testing
+
+```
+npm install   # installs the dependencies and builds the package into dist/
+npm run build # generates the parser and builds the package again
+npm test      # builds, then runs the tests
+```
